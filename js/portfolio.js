@@ -45,7 +45,8 @@ new ResizeObserver(updateNavigationHeight).observe(navigation);
 const heroContext = heroCanvas.getContext("2d");
 
 if (heroContext) {
-  const heroMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const heroMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const heroPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const heroStyle = getComputedStyle(hero);
   const dotColors = ["--teal", "--sage"].map(name => heroStyle.getPropertyValue(name).trim());
   const readableContent = hero.querySelectorAll(".hero-copy, .affiliation-strip");
@@ -233,7 +234,7 @@ if (heroContext) {
   function configureHeroMotion() {
     resetHeroParticles();
     window.removeEventListener("pointermove", addHeroRipple);
-    if (heroMotion.matches) {
+    if (heroMotion.matches && heroPointer.matches) {
       window.addEventListener("pointermove", addHeroRipple, { passive: true });
     }
   }
@@ -246,6 +247,7 @@ if (heroContext) {
   }).observe(heroScene);
   document.addEventListener("visibilitychange", syncHeroAnimation);
   heroMotion.addEventListener("change", configureHeroMotion);
+  heroPointer.addEventListener("change", configureHeroMotion);
   configureHeroMotion();
 } else {
   console.warn("Canvas is unavailable; using the static hero decoration.");
