@@ -161,6 +161,8 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
   .container { width: calc(100% - 64px); }
   .navbar-nav { gap: 19px; }
   .hero { gap: 40px 48px; padding-block: 60px 0; }
+  .portrait-frame { border-radius: 36px 36px 8px 8px; }
+  .portrait { border-radius: 24px 24px 2px 2px; }
   h1 { font-size: 54px; }
   .hero-role { font-size: 20px; }
   .affiliation-card { padding-inline: 9px; }
@@ -195,8 +197,6 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
   .hero-description { max-width: 420px; }
   .button { padding: 12px 15px; gap: 15px; }
   .hero-visual { width: min(80%, 300px); justify-self: center; }
-  .portrait-frame { border-radius: 36px 36px 8px 8px; }
-  .portrait { border-radius: 24px 24px 2px 2px; }
   .affiliation-strip { padding-bottom: 15px; }
   .affiliation-card { padding-inline: 12px; }
   h2 { font-size: 34px; }

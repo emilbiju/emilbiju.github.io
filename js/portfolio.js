@@ -49,19 +49,13 @@ if (heroContext) {
   const heroStyle = getComputedStyle(hero);
   const dotColors = ["--teal", "--sage"].map(name => heroStyle.getPropertyValue(name).trim());
   const readableContent = hero.querySelectorAll(".hero-copy, .affiliation-strip");
+  const rippleDuration = 950;
   let readingAreas = [];
   let particles = [];
   let width = 0;
   let height = 0;
   let heroFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
-  let easedPointerX = 0;
-  let easedPointerY = 0;
-  let pointerInside = false;
-  let offsetX = 0;
-  let offsetY = 0;
-  let influence = 0;
+  let ripples = [];
   let motionTime = 0;
   let lastFrameTime = null;
   let heroVisible = false;
@@ -69,31 +63,61 @@ if (heroContext) {
   function drawHeroParticles() {
     const waveTime = motionTime / 1050;
     const animate = heroMotion.matches;
+    const focalLength = 650;
+    const originX = width / 2;
+    const originY = height * 0.45;
+    ripples = ripples.filter(ripple => motionTime - ripple.startedAt < rippleDuration);
+    const activeRipples = ripples.map(ripple => {
+      const age = motionTime - ripple.startedAt;
+      const attack = Math.min(age / 180, 1);
+      return {
+        x: ripple.x,
+        y: ripple.y,
+        radius: age * 0.18,
+        strength: ripple.strength * (1 - age / rippleDuration) ** 2 * attack ** 2 * (3 - 2 * attack),
+      };
+    });
     heroContext.clearRect(0, 0, width, height);
     for (const particle of particles) {
       const phase = waveTime - particle.x * Math.PI * 2;
-      const waveY = animate ? Math.sin(phase) * 22.4 : 0;
-      let x = particle.x * width + offsetX * particle.depth;
-      let y = particle.y * height + (offsetY + waveY) * particle.depth;
-      const dx = x - easedPointerX;
-      const dy = y - easedPointerY;
-      const distance = Math.hypot(dx, dy);
-      if (distance < 180) {
-        const push = (1 - distance / 180) ** 2 * 0.045 * influence;
-        x += dx * push;
-        y += dy * push;
+      const ambientZ = animate ? Math.sin(phase) * 50 * particle.depth : 0;
+      const ambientScale = focalLength / (focalLength - ambientZ);
+      const baseX = particle.x * width - originX;
+      const baseY = particle.y * height - originY;
+      const ambientX = originX + baseX * ambientScale;
+      const ambientY = originY + baseY * ambientScale;
+      let rippleZ = 0;
+      for (const ripple of activeRipples) {
+        const dx = ambientX - ripple.x;
+        const dy = ambientY - ripple.y;
+        const distance = Math.hypot(dx, dy);
+        const front = distance - ripple.radius;
+        if (Math.abs(front) > 192) continue;
+        const displacement = Math.cos(front / 28) * Math.exp(-((front / 64) ** 2)) * ripple.strength;
+        rippleZ += displacement;
       }
+      const z = ambientZ + Math.tanh(rippleZ / 12) * 12 * particle.depth;
+      const rippleScale = focalLength / (focalLength - z);
+      // Limit screen-space displacement to preserve dot spacing at every viewport size.
+      const shift = Math.hypot(baseX, baseY) * Math.abs(rippleScale - ambientScale);
+      const damping = shift > 0 ? 5.5 * Math.tanh(shift / 5.5) / shift : 1;
+      const scale = ambientScale + (rippleScale - ambientScale) * damping;
+      const x = originX + baseX * scale;
+      const y = originY + baseY * scale;
       let opacityLimit = 1;
       for (const area of readingAreas) {
-        const dx = Math.max(area.left - x, 0, x - area.right);
+        const dx = Math.min(
+          Math.max(area.left - x, 0, x - area.right),
+          Math.max(area.left - (width - x), 0, width - x - area.right)
+        );
         const dy = Math.max(area.top - y, 0, y - area.bottom);
-        // Keep dots visible beneath copy, with a gradual return to full contrast outside it.
+        // Mirror the soft copy fade to keep both sides equally light and readable.
         opacityLimit = Math.min(opacityLimit, 0.1 + 0.9 * Math.min(1, Math.hypot(dx, dy) / 56));
       }
       heroContext.fillStyle = particle.color;
       heroContext.globalAlpha = Math.min(particle.opacity, opacityLimit);
       heroContext.beginPath();
-      heroContext.arc(x, y, particle.radius, 0, Math.PI * 2);
+      heroContext.arc(x, y, particle.radius * scale, 0, Math.PI * 2);
       heroContext.fill();
     }
   }
@@ -112,33 +136,22 @@ if (heroContext) {
     heroFrame = 0;
     if (lastFrameTime !== null) motionTime += Math.min(timestamp - lastFrameTime, 64);
     lastFrameTime = timestamp;
-    const targetX = pointerInside ? (pointerX / width * 2 - 1) * 18 : 0;
-    const targetY = pointerInside ? (pointerY / height * 2 - 1) * 13 : 0;
-    const targetInfluence = pointerInside ? 1 : 0;
-    offsetX += (targetX - offsetX) * 0.095;
-    offsetY += (targetY - offsetY) * 0.095;
-    influence += (targetInfluence - influence) * 0.095;
-    easedPointerX += (pointerX - easedPointerX) * 0.095;
-    easedPointerY += (pointerY - easedPointerY) * 0.095;
     drawHeroParticles();
     syncHeroAnimation();
   }
 
-  function moveHeroParticles(event) {
+  function addHeroRipple(event) {
     if (event.pointerType !== "mouse") return;
     const bounds = heroScene.getBoundingClientRect();
-    pointerX = Math.max(0, Math.min(width, event.clientX - bounds.left));
-    pointerY = Math.max(0, Math.min(height, event.clientY - bounds.top));
-    if (!pointerInside) {
-      easedPointerX = pointerX;
-      easedPointerY = pointerY;
-    }
-    pointerInside = true;
-    syncHeroAnimation();
-  }
-
-  function leaveHeroParticles() {
-    pointerInside = false;
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+    const x = Math.max(0, Math.min(width, event.clientX - bounds.left));
+    const y = Math.max(0, Math.min(height, event.clientY - bounds.top));
+    const previous = ripples[ripples.length - 1];
+    const distance = previous ? Math.hypot(x - previous.x, y - previous.y) : 60;
+    if (previous && (motionTime - previous.startedAt < 110 || distance < 24)) return;
+    ripples.push({ x, y, startedAt: motionTime, strength: 28 + Math.min(distance, 100) * 0.2 });
+    if (ripples.length > 10) ripples.shift();
     syncHeroAnimation();
   }
 
@@ -146,10 +159,7 @@ if (heroContext) {
     cancelAnimationFrame(heroFrame);
     heroFrame = 0;
     lastFrameTime = null;
-    pointerInside = false;
-    offsetX = 0;
-    offsetY = 0;
-    influence = 0;
+    ripples = [];
     drawHeroParticles();
     syncHeroAnimation();
   }
@@ -180,7 +190,7 @@ if (heroContext) {
     heroContext.setTransform(ratio, 0, 0, ratio, 0, 0);
     const fields = [
       { x: 0.26, y: 0.4, rx: 0.66, ry: 0.67, weight: 0.55, color: dotColors[0] },
-      { x: 0.85, y: 0.45, rx: 0.48, ry: 0.74, weight: 1, color: dotColors[1] },
+      { x: 0.74, y: 0.4, rx: 0.66, ry: 0.67, weight: 0.55, color: dotColors[1] },
     ];
     const spacing = Math.max(26, Math.sqrt(width * contentHeight / 1100));
     const columns = Math.ceil(width / spacing);
@@ -212,7 +222,7 @@ if (heroContext) {
           y: (sceneOffset + y * contentHeight + Math.sin(x * Math.PI * 2) * 22) / height,
           depth: 0.35 + fade * 0.8,
           radius: (0.6 + coverage * 1.5) * (0.85 + variationY * 0.3),
-          opacity: x > 0.58 ? Math.min(opacity, 0.35) : opacity,
+          opacity,
           color,
         });
       }
@@ -222,11 +232,9 @@ if (heroContext) {
 
   function configureHeroMotion() {
     resetHeroParticles();
-    hero.removeEventListener("pointermove", moveHeroParticles);
-    hero.removeEventListener("pointerleave", leaveHeroParticles);
+    window.removeEventListener("pointermove", addHeroRipple);
     if (heroMotion.matches) {
-      hero.addEventListener("pointermove", moveHeroParticles, { passive: true });
-      hero.addEventListener("pointerleave", leaveHeroParticles);
+      window.addEventListener("pointermove", addHeroRipple, { passive: true });
     }
   }
 
