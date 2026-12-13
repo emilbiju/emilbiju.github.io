@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="ias-title ias-desc" xmlns="http://www.w3.org/2000/svg" width="360" height="224" font-size="16">
+        <style>
+svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 600; fill: #16594d; text-anchor: middle; }
+svg .light { fill: #fffefa; }
+svg .muted { fill: #59665f; font-weight: 500; }
+svg .small { font-size: 14px; }
+svg .label { font-size: 15px; letter-spacing: 1px; }
+svg .line { fill: none; stroke: #16594d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .faint-line { fill: none; stroke: #b6c7b1; stroke-width: 1.5; stroke-linecap: round; }
+</style><rect width="360" height="224" fill="#edf2e8" /><title id="ias-title">Input-specific Attention Subnetworks for Adversarial Detection</title>
+        <desc id="ias-desc">A small input perturbation is associated with a different attention-head mask. Features derived from the masks feed an adversarial detector. Grids are schematic, not experimental measurements.</desc>
+        <defs>
+          <pattern id="ias-cells" width="23" height="23" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="18" height="18" rx="3" fill="#dce3d6" /></pattern>
+          <marker id="ias-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6" fill="none" stroke="#16594d" stroke-width="2" /></marker>
+        </defs>
+        <text x="91" y="32" class="label">INPUT</text><text x="269" y="32" class="label">PERTURBED</text>
+        <g fill="#b9cbb1">
+          <rect x="45" y="44" width="27" height="7" rx="3" /><rect x="78" y="44" width="27" height="7" rx="3" /><rect x="111" y="44" width="27" height="7" rx="3" />
+          <rect x="223" y="44" width="27" height="7" rx="3" /><rect x="256" y="44" width="27" height="7" rx="3" />
+        </g>
+        <rect x="289" y="40" width="27" height="15" rx="4" fill="none" stroke="#16594d" stroke-width="2" stroke-dasharray="3 2" />
+        <g transform="translate(46 64)">
+          <rect width="92" height="92" fill="url(#ias-cells)" />
+          <g fill="#16594d"><rect x="2" y="2" width="18" height="18" rx="3" /><rect x="48" y="2" width="18" height="18" rx="3" /><rect x="25" y="25" width="18" height="18" rx="3" /><rect x="71" y="48" width="18" height="18" rx="3" /><rect x="2" y="71" width="18" height="18" rx="3" /></g>
+        </g>
+        <g transform="translate(224 64)">
+          <rect width="92" height="92" fill="url(#ias-cells)" />
+          <g fill="#16594d"><rect x="25" y="2" width="18" height="18" rx="3" /><rect x="71" y="25" width="18" height="18" rx="3" /><rect x="2" y="48" width="18" height="18" rx="3" /><rect x="48" y="48" width="18" height="18" rx="3" /><rect x="71" y="71" width="18" height="18" rx="3" /></g>
+        </g>
+        <path class="line" d="M145 110 H211" stroke-dasharray="3 5" />
+        <text x="180" y="91" class="small">HEAD</text><text x="180" y="139" class="small">MASKS</text>
+        <path class="line" d="M92 163 V179 H128 M270 163 V179 H232" marker-end="url(#ias-arrow)" />
+        <rect x="134" y="166" width="92" height="31" rx="6" fill="#16594d" />
+        <text x="180" y="187" class="light small">DETECT</text>
+      </svg>

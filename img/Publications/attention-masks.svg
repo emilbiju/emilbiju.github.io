@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="thesis-title thesis-desc" xmlns="http://www.w3.org/2000/svg" width="360" height="224" font-size="16">
+        <style>
+svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 600; fill: #16594d; text-anchor: middle; }
+svg .light { fill: #fffefa; }
+svg .muted { fill: #59665f; font-weight: 500; }
+svg .small { font-size: 14px; }
+svg .label { font-size: 15px; letter-spacing: 1px; }
+svg .line { fill: none; stroke: #16594d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .faint-line { fill: none; stroke: #b6c7b1; stroke-width: 1.5; stroke-linecap: round; }
+</style><rect width="360" height="224" fill="#edf2e8" /><title id="thesis-title">Sample-specific attention masks: active pathways and layer-wise probes</title>
+        <desc id="thesis-desc">Four schematic Transformer layers retain different attention heads for an input. Three intermediate classifiers probe their representations. The thesis also uses mask mutation and auxiliary prediction consistency for adversarial detection.</desc>
+        <defs>
+          <marker id="thesis-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6" fill="none" stroke="#16594d" stroke-width="2" /></marker>
+        </defs>
+        <text x="118" y="31" class="label">ACTIVE HEADS</text><text x="276" y="31" class="label">PROBES</text>
+        <path class="line" d="M118 47 V178" stroke="#93aa89" />
+        <g fill="#fffefa" stroke="#b6c7b1" stroke-width="1.2">
+          <rect x="44" y="49" width="148" height="29" rx="6" />
+          <rect x="44" y="85" width="148" height="29" rx="6" />
+          <rect x="44" y="121" width="148" height="29" rx="6" />
+          <rect x="44" y="157" width="148" height="29" rx="6" />
+        </g>
+        <g fill="#dce3d6">
+          <circle cx="69" cy="64" r="7" /><circle cx="101" cy="64" r="7" /><circle cx="133" cy="64" r="7" /><circle cx="165" cy="64" r="7" />
+          <circle cx="69" cy="100" r="7" /><circle cx="101" cy="100" r="7" /><circle cx="133" cy="100" r="7" /><circle cx="165" cy="100" r="7" />
+          <circle cx="69" cy="136" r="7" /><circle cx="101" cy="136" r="7" /><circle cx="133" cy="136" r="7" /><circle cx="165" cy="136" r="7" />
+          <circle cx="69" cy="172" r="7" /><circle cx="101" cy="172" r="7" /><circle cx="133" cy="172" r="7" /><circle cx="165" cy="172" r="7" />
+        </g>
+        <g fill="#16594d"><circle cx="69" cy="64" r="7" /><circle cx="133" cy="64" r="7" /><circle cx="101" cy="100" r="7" /><circle cx="165" cy="100" r="7" /><circle cx="69" cy="136" r="7" /><circle cx="101" cy="136" r="7" /><circle cx="133" cy="172" r="7" /><circle cx="165" cy="172" r="7" /></g>
+        <path class="line" d="M193 64 H235 M193 100 H235 M193 136 H235" marker-end="url(#thesis-arrow)" />
+        <g fill="#d0dfc8"><rect x="247" y="53" width="66" height="21" rx="4" /><rect x="247" y="89" width="66" height="21" rx="4" /><rect x="247" y="125" width="66" height="21" rx="4" /></g>
+        <g fill="#16594d"><rect x="247" y="53" width="47" height="21" rx="4" /><rect x="247" y="89" width="32" height="21" rx="4" /><rect x="247" y="125" width="52" height="21" rx="4" /></g>
+        <text x="180" y="211" class="label">INPUT-SPECIFIC PATHWAYS</text>
+      </svg>

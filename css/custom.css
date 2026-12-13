@@ -103,6 +103,8 @@ h2 { font-size: clamp(32px, 3vw, 40px); font-weight: 500; line-height: 1.2; lett
 .publication-card > [class*="col-"] { width: 100%; padding: 0; float: none; min-width: 0; }
 .publication-card > .col-md-4 { border: 1px solid #e6e8df; border-radius: 4px; background: white; min-height: 180px; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden; }
 .publication-card .pub-img { width: 100% !important; height: 155px; object-fit: contain; }
+.publication-card > .col-md-4.publication-figure { height: 189px; padding: 0; background: #edf2e8; }
+.publication-card .publication-figure .pub-img { height: 100%; }
 .publication-card li, #patents li, #education li[itemtype], #work-experience li[itemtype] { list-style: none; }
 .publication-card [itemprop="name"], .publication-card h3 { display: block; font-size: 22px; line-height: 1.4; font-weight: 550; letter-spacing: -0.3px; margin: 0 0 12px; }
 .pub-authors { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
@@ -117,16 +119,6 @@ h2 { font-size: clamp(32px, 3vw, 40px); font-weight: 500; line-height: 1.2; lett
 pre { margin-top: 16px; padding: 20px; background: #f1f3eb; border: 0; border-radius: 4px; color: #3e4c40; font-size: 14px; line-height: 1.8; }
 pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
-.publication-card > .compression-art { position: relative; gap: 14px; background: #e5ecdf; border-color: #d2dec9; color: var(--teal); padding-bottom: 36px; }
-.matrix { width: 72px; height: 96px; border: 1px solid #658668; background-image: linear-gradient(90deg, transparent 90%, #779477 90%), linear-gradient(transparent 90%, #779477 90%); background-size: 12px 12px; transform: skewY(-12deg); }
-.matrix-small { width: 36px; height: 60px; background-color: #bad1ae; }
-.compression-art > span { font-size: 25px; }
-.publication-art small { position: absolute; bottom: 16px; font-size: 10px; letter-spacing: 0.5px; }
-.publication-card > .reasoning-art { position: relative; flex-direction: column; gap: 12px; background: #e2eade; padding-bottom: 40px; color: var(--teal); }
-.reasoning-start, .reasoning-end, .reasoning-branches span { border: 1px solid #9ab496; padding: 4px 9px; font-size: 10px; letter-spacing: 0.5px; border-radius: 3px; background: #f5f7ed; }
-.reasoning-start::after { content: ""; position: absolute; left: 50%; width: 1px; height: 12px; background: #9ab496; margin-top: 18px; }
-.reasoning-branches { display: flex; gap: 8px; border-block: 1px solid #9ab496; padding-block: 8px; }
-.reasoning-branches span { background: #cbdcbd; padding: 4px 5px; font-size: 9px; }
 #patents { padding-block: 65px; }
 #patents .patent-card { border: 1px solid var(--line); padding: 25px; border-radius: 7px; margin-top: 25px; background: var(--white); }
 #patents .patent-status { margin: 0 0 14px; }
@@ -195,10 +187,6 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
   .home-section { padding-block: 56px; }
   .publication-card { grid-template-columns: 160px minmax(0, 1fr); gap: 20px; padding: 20px; }
   .publication-card > .col-md-4 { min-height: 160px; padding-inline: 10px; }
-  .compression-art { gap: 7px; }
-  .matrix { width: 45px; height: 75px; background-size: 9px 9px; }
-  .matrix-small { width: 27px; height: 48px; }
-  .reasoning-branches { gap: 3px; }
 }
 @media (max-width: 580px) {
   .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 38px 0; }
@@ -216,11 +204,8 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
   .filters button { padding: 9px 12px; }
   .publication-card { grid-template-columns: 1fr; gap: 21px; padding: 20px; }
   .publication-card > .col-md-4 { height: 165px; }
+  .publication-card > .col-md-4.publication-figure { height: 165px; }
   .publication-card .pub-img { height: 140px; width: 100%; }
-  .publication-card > .compression-art { gap: 22px; }
-  .matrix { width: 65px; height: 90px; }
-  .matrix-small { width: 33px; height: 54px; }
-  .publication-art small { bottom: 12px; }
   .publication-card [itemprop="name"], .publication-card h3 { font-size: 21px; }
   #patents .patent-card { padding: 20px; }
   #patents [itemprop="name"] { font-size: 21px; }

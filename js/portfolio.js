@@ -62,12 +62,19 @@ if (heroContext) {
   let offsetX = 0;
   let offsetY = 0;
   let influence = 0;
+  let motionTime = 0;
+  let lastFrameTime = null;
+  let heroVisible = false;
 
   function drawHeroParticles() {
+    const waveTime = motionTime / 1050;
+    const animate = heroMotion.matches;
     heroContext.clearRect(0, 0, width, height);
     for (const particle of particles) {
+      const phase = waveTime - particle.x * Math.PI * 2;
+      const waveY = animate ? Math.sin(phase) * 22.4 : 0;
       let x = particle.x * width + offsetX * particle.depth;
-      let y = particle.y * height + offsetY * particle.depth;
+      let y = particle.y * height + (offsetY + waveY) * particle.depth;
       const dx = x - easedPointerX;
       const dy = y - easedPointerY;
       const distance = Math.hypot(dx, dy);
@@ -91,8 +98,20 @@ if (heroContext) {
     }
   }
 
-  function animateHeroParticles() {
+  function syncHeroAnimation() {
+    if (heroMotion.matches && heroVisible && !document.hidden && width > 0 && height > 0) {
+      if (!heroFrame) heroFrame = requestAnimationFrame(animateHeroParticles);
+    } else {
+      cancelAnimationFrame(heroFrame);
+      heroFrame = 0;
+      lastFrameTime = null;
+    }
+  }
+
+  function animateHeroParticles(timestamp) {
     heroFrame = 0;
+    if (lastFrameTime !== null) motionTime += Math.min(timestamp - lastFrameTime, 64);
+    lastFrameTime = timestamp;
     const targetX = pointerInside ? (pointerX / width * 2 - 1) * 18 : 0;
     const targetY = pointerInside ? (pointerY / height * 2 - 1) * 13 : 0;
     const targetInfluence = pointerInside ? 1 : 0;
@@ -101,17 +120,8 @@ if (heroContext) {
     influence += (targetInfluence - influence) * 0.095;
     easedPointerX += (pointerX - easedPointerX) * 0.095;
     easedPointerY += (pointerY - easedPointerY) * 0.095;
-    const moving = Math.abs(targetX - offsetX) > 0.05 ||
-      Math.abs(targetY - offsetY) > 0.05 || Math.abs(targetInfluence - influence) > 0.002 ||
-      (pointerInside && (Math.abs(pointerX - easedPointerX) > 0.25 || Math.abs(pointerY - easedPointerY) > 0.25));
-    if (moving) {
-      heroFrame = requestAnimationFrame(animateHeroParticles);
-    } else {
-      offsetX = targetX;
-      offsetY = targetY;
-      influence = targetInfluence;
-    }
     drawHeroParticles();
+    syncHeroAnimation();
   }
 
   function moveHeroParticles(event) {
@@ -124,22 +134,24 @@ if (heroContext) {
       easedPointerY = pointerY;
     }
     pointerInside = true;
-    if (!heroFrame) heroFrame = requestAnimationFrame(animateHeroParticles);
+    syncHeroAnimation();
   }
 
   function leaveHeroParticles() {
     pointerInside = false;
-    if (!heroFrame) heroFrame = requestAnimationFrame(animateHeroParticles);
+    syncHeroAnimation();
   }
 
   function resetHeroParticles() {
     cancelAnimationFrame(heroFrame);
     heroFrame = 0;
+    lastFrameTime = null;
     pointerInside = false;
     offsetX = 0;
     offsetY = 0;
     influence = 0;
     drawHeroParticles();
+    syncHeroAnimation();
   }
 
   function resizeHeroParticles() {
@@ -220,6 +232,11 @@ if (heroContext) {
 
   heroScene.classList.add("has-particles");
   new ResizeObserver(resizeHeroParticles).observe(heroScene);
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    syncHeroAnimation();
+  }).observe(heroScene);
+  document.addEventListener("visibilitychange", syncHeroAnimation);
   heroMotion.addEventListener("change", configureHeroMotion);
   configureHeroMotion();
 } else {

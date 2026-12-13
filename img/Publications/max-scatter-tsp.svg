@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="scatter-title scatter-desc" xmlns="http://www.w3.org/2000/svg" width="360" height="224" font-size="16">
+        <style>
+svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 600; fill: #16594d; text-anchor: middle; }
+svg .light { fill: #fffefa; }
+svg .muted { fill: #59665f; font-weight: 500; }
+svg .small { font-size: 14px; }
+svg .label { font-size: 15px; letter-spacing: 1px; }
+svg .line { fill: none; stroke: #16594d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .faint-line { fill: none; stroke: #b6c7b1; stroke-width: 1.5; stroke-linecap: round; }
+</style><rect width="360" height="224" fill="#edf2e8" /><title id="scatter-title">Maximum scatter TSP: shortest tour edge and input perturbations</title>
+        <desc id="scatter-desc">Two illustrative Hamiltonian tours visit the same five vertices before and after small coordinate perturbations. The shortest edge of each tour is highlighted. The objective is to maximize this minimum edge, not minimize total tour length.</desc>
+        <defs>
+          <marker id="scatter-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6" fill="none" stroke="#16594d" stroke-width="2" /></marker>
+        </defs>
+        <text x="87" y="31" class="label">ORIGINAL</text><text x="272" y="31" class="label">PERTURBED</text>
+        <path d="M42 80 137 140 119 49 55 167 91 108 Z" fill="none" stroke="#93aa89" stroke-width="2" />
+        <path d="M228 75 324 135 301 55 234 166 277 105 Z" fill="none" stroke="#93aa89" stroke-width="2" />
+        <path d="M91 108 42 80 M277 105 228 75" stroke="#16594d" stroke-width="6" stroke-linecap="round" />
+        <path class="line" d="M165 107 H193" marker-end="url(#scatter-arrow)" />
+        <g fill="none" stroke="#16594d" stroke-width="2.5" stroke-dasharray="3 2">
+          <circle cx="227" cy="80" r="10" /><circle cx="304" cy="49" r="10" /><circle cx="322" cy="140" r="10" /><circle cx="240" cy="167" r="10" /><circle cx="276" cy="108" r="10" />
+        </g>
+        <g fill="#fffefa" stroke="#16594d" stroke-width="2">
+          <circle cx="42" cy="80" r="5" /><circle cx="137" cy="140" r="5" /><circle cx="119" cy="49" r="5" /><circle cx="55" cy="167" r="5" /><circle cx="91" cy="108" r="5" />
+          <circle cx="228" cy="75" r="5" /><circle cx="324" cy="135" r="5" /><circle cx="301" cy="55" r="5" /><circle cx="234" cy="166" r="5" /><circle cx="277" cy="105" r="5" />
+        </g>
+        <text x="180" y="204" class="label">MAXIMIZE THE SHORTEST EDGE</text>
+      </svg>

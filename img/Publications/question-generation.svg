@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="question-title question-desc" xmlns="http://www.w3.org/2000/svg" width="360" height="224" font-size="16">
+        <style>
+svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 600; fill: #16594d; text-anchor: middle; }
+svg .light { fill: #fffefa; }
+svg .muted { fill: #59665f; font-weight: 500; }
+svg .small { font-size: 14px; }
+svg .label { font-size: 15px; letter-spacing: 1px; }
+svg .line { fill: none; stroke: #16594d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .faint-line { fill: none; stroke: #b6c7b1; stroke-width: 1.5; stroke-linecap: round; }
+</style><rect width="360" height="224" fill="#edf2e8" /><title id="question-title">Vocabulary-constrained question generation: structure, then copy rare words</title>
+        <desc id="question-desc">An illustrative input reads Orion is a constellation. The structuring module produces What is blank? A separate pointer attention copies Orion from the passage into the blank, producing What is Orion?</desc>
+        <defs>
+          <marker id="question-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6" fill="none" stroke="#16594d" stroke-width="2" /></marker>
+        </defs>
+        <rect x="24" y="28" width="312" height="43" rx="6" fill="#fffefa" stroke="#b6c7b1" />
+        <rect x="39" y="37" width="52" height="26" rx="4" fill="#d0dfc8" />
+        <text x="44" y="56" font-size="19" style="text-anchor:start"><tspan>Orion</tspan><tspan dx="8">is a constellation.</tspan></text>
+        <text x="180" y="117" font-size="25">What is</text>
+        <rect x="232" y="93" width="61" height="31" rx="5" fill="none" stroke="#658668" stroke-width="2" stroke-dasharray="4 4" />
+        <text x="307" y="117" font-size="25">?</text>
+        <path class="line" d="M65 72 C65 87 263 64 263 88" marker-end="url(#question-arrow)" />
+        <text x="69" y="118" class="small">COPY</text>
+        <path class="line" d="M180 133 V150" marker-end="url(#question-arrow)" />
+        <rect x="50" y="160" width="260" height="43" rx="7" fill="#16594d" />
+        <text x="180" y="188" class="light" font-size="24">What is Orion?</text>
+      </svg>

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="sprint-title sprint-desc" xmlns="http://www.w3.org/2000/svg" width="360" height="224" font-size="16">
+        <style>
+svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 600; fill: #16594d; text-anchor: middle; }
+svg .light { fill: #fffefa; }
+svg .muted { fill: #59665f; font-weight: 500; }
+svg .small { font-size: 14px; }
+svg .label { font-size: 15px; letter-spacing: 1px; }
+svg .line { fill: none; stroke: #16594d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .faint-line { fill: none; stroke: #b6c7b1; stroke-width: 1.5; stroke-linecap: round; }
+</style><rect width="360" height="224" fill="#edf2e8" /><title id="sprint-title">SPRINT: plan, execute in parallel, synchronize, and replan</title>
+        <desc id="sprint-desc">A planner dispatches three concurrent subtasks. Their results synchronize before a second planning block. Continuation dots show that planning and execution repeat.</desc>
+        <defs>
+          <marker id="sprint-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6" fill="none" stroke="#16594d" stroke-width="2" /></marker>
+        </defs>
+        <text x="59" y="34" class="label">PLAN</text>
+        <text x="161" y="34" class="label">EXECUTE</text>
+        <text x="274" y="34" class="label">NEXT PLAN</text>
+        <rect x="24" y="87" width="70" height="50" rx="8" fill="#16594d" />
+        <path d="M39 102 H79 M39 112 H73 M39 122 H66" stroke="#fffefa" stroke-width="3" stroke-linecap="round" />
+        <path class="line" d="M94 112 H110 M110 58 V166 M110 58 H127 M110 112 H127 M110 166 H127" marker-end="url(#sprint-arrow)" />
+        <g fill="#d0dfc8" stroke="#658668" stroke-width="1.5">
+          <rect x="132" y="40" width="58" height="36" rx="7" />
+          <rect x="132" y="94" width="58" height="36" rx="7" />
+          <rect x="132" y="148" width="58" height="36" rx="7" />
+        </g>
+        <text x="161" y="64">A</text><text x="161" y="118">B</text><text x="161" y="172">C</text>
+        <path class="line" d="M190 58 H212 V166 H190 M190 112 H235" marker-end="url(#sprint-arrow)" />
+        <rect x="240" y="87" width="68" height="50" rx="8" fill="#16594d" />
+        <path d="M255 102 H293 M255 112 H287 M255 122 H280" stroke="#fffefa" stroke-width="3" stroke-linecap="round" />
+        <g fill="#16594d">
+          <circle cx="324" cy="112" r="2.5" /><circle cx="334" cy="112" r="2.5" /><circle cx="344" cy="112" r="2.5" />
+        </g>
+      </svg>

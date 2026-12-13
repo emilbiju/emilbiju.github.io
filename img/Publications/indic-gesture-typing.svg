@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="indic-title indic-desc" xmlns="http://www.w3.org/2000/svg" width="360" height="224" font-size="16">
+        <style>
+svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 600; fill: #16594d; text-anchor: middle; }
+svg .light { fill: #fffefa; }
+svg .muted { fill: #59665f; font-weight: 500; }
+svg .small { font-size: 14px; }
+svg .label { font-size: 15px; letter-spacing: 1px; }
+svg .line { fill: none; stroke: #16594d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .faint-line { fill: none; stroke: #b6c7b1; stroke-width: 1.5; stroke-linecap: round; }
+</style><rect width="360" height="224" fill="#edf2e8" /><title id="indic-title">Indic gesture typing: swipe coordinates, Transformer/RNN decoding, and transliteration</title>
+        <desc id="indic-desc">A continuous swipe crosses a schematic keyboard and enters a Transformer plus RNN model. A Devanagari output represents the English-to-Indic decoding route. The paper also includes a native-script route and transliteration correction.</desc>
+        <defs>
+          <pattern id="indic-keys" width="22" height="24" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="17" height="18" rx="3" fill="#fffefa" stroke="#b6c7b1" /></pattern>
+          <marker id="indic-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6" fill="none" stroke="#16594d" stroke-width="2" /></marker>
+        </defs>
+        <text x="85" y="38" class="label">SWIPE</text>
+        <rect x="24" y="58" width="124" height="96" rx="10" fill="#dce8d6" stroke="#b6c7b1" />
+        <rect x="32" y="66" width="109" height="72" fill="url(#indic-keys)" />
+        <path d="M43 126 C42 103 76 63 104 83 S60 118 88 122 131 107 127 89" fill="none" stroke="#16594d" stroke-width="4" stroke-linecap="round" />
+        <circle cx="43" cy="126" r="5" fill="#16594d" /><circle cx="127" cy="89" r="5" fill="#658668" />
+        <path class="line" d="M158 105 H183" marker-end="url(#indic-arrow)" />
+        <rect x="194" y="66" width="142" height="67" rx="8" fill="#16594d" />
+        <text x="265" y="94" class="light">Transformer</text><text x="265" y="117" class="light">+ RNN</text>
+        <path class="line" d="M265 141 V156" marker-end="url(#indic-arrow)" />
+        <text x="265" y="187" style="font-family:'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif;font-size:29px">नमस्ते</text>
+        <text x="104" y="204" class="label">7 LANGUAGES</text>
+      </svg>
