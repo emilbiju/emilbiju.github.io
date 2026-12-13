@@ -72,7 +72,7 @@ if (heroContext) {
       const dy = y - easedPointerY;
       const distance = Math.hypot(dx, dy);
       if (distance < 180) {
-        const push = (1 - distance / 180) ** 2 * 0.035 * influence;
+        const push = (1 - distance / 180) ** 2 * 0.045 * influence;
         x += dx * push;
         y += dy * push;
       }
@@ -93,14 +93,14 @@ if (heroContext) {
 
   function animateHeroParticles() {
     heroFrame = 0;
-    const targetX = pointerInside ? (pointerX / width * 2 - 1) * 14 : 0;
-    const targetY = pointerInside ? (pointerY / height * 2 - 1) * 10 : 0;
+    const targetX = pointerInside ? (pointerX / width * 2 - 1) * 18 : 0;
+    const targetY = pointerInside ? (pointerY / height * 2 - 1) * 13 : 0;
     const targetInfluence = pointerInside ? 1 : 0;
-    offsetX += (targetX - offsetX) * 0.065;
-    offsetY += (targetY - offsetY) * 0.065;
-    influence += (targetInfluence - influence) * 0.065;
-    easedPointerX += (pointerX - easedPointerX) * 0.065;
-    easedPointerY += (pointerY - easedPointerY) * 0.065;
+    offsetX += (targetX - offsetX) * 0.095;
+    offsetY += (targetY - offsetY) * 0.095;
+    influence += (targetInfluence - influence) * 0.095;
+    easedPointerX += (pointerX - easedPointerX) * 0.095;
+    easedPointerY += (pointerY - easedPointerY) * 0.095;
     const moving = Math.abs(targetX - offsetX) > 0.05 ||
       Math.abs(targetY - offsetY) > 0.05 || Math.abs(targetInfluence - influence) > 0.002 ||
       (pointerInside && (Math.abs(pointerX - easedPointerX) > 0.25 || Math.abs(pointerY - easedPointerY) > 0.25));

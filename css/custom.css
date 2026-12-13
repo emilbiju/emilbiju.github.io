@@ -95,7 +95,6 @@ h2 { font-size: clamp(32px, 3vw, 40px); font-weight: 500; line-height: 1.2; lett
 .filters button { background: transparent; border: 1px solid #cdd3c6; border-radius: 30px; padding: 9px 16px; min-height: 44px; font-size: 14px; color: var(--muted); transition: background 180ms; }
 .filters button[aria-pressed="true"] { background: var(--teal); color: white; border-color: var(--teal); }
 .filters button:hover:not([aria-pressed="true"]) { background: #dce4d6; }
-.results-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .year { font-size: 14px; color: var(--muted) !important; border-top: 1px solid #cdd5c6; padding-top: 18px; margin: 34px 0 20px; letter-spacing: 1px; }
 .publication-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; padding: 30px; margin: 20px 0 !important; border: 1px solid #dce0d4; background: var(--white); border-radius: 8px; transition: border-color 200ms, box-shadow 200ms; }
 .publication-card::before, .publication-card::after { display: none; }
@@ -134,6 +133,9 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
 #patents [itemprop="name"] { font-size: 22px; line-height: 1.4; font-weight: 550; margin: 0 0 12px; }
 #patents .patent-card > p:last-child { margin-bottom: 0; }
 #education { background: #f0f0e9; border-block: 1px solid var(--line); }
+#education .education-degree { margin: 0; color: var(--teal); }
+#education .education-score { margin: 0; color: var(--muted); font-size: 16px; }
+#education .education-score + ul { margin-top: 8px; }
 #education .container > .row:not(:first-child), #work-experience .container > .row:not(:first-child) { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 35px; margin: 30px 0 !important; }
 #education .row:not(:first-child) > div, #work-experience .row:not(:first-child) > div { width: 100%; float: none; padding: 0; }
 #education .pub-img, #work-experience .pub-img, .organization-logo { width: 54px !important; height: 64px; object-fit: contain; margin: 0 auto !important; }
@@ -197,7 +199,6 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
   .matrix { width: 45px; height: 75px; background-size: 9px 9px; }
   .matrix-small { width: 27px; height: 48px; }
   .reasoning-branches { gap: 3px; }
-  .results-count { display: none; }
 }
 @media (max-width: 580px) {
   .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 38px 0; }
@@ -206,6 +207,8 @@ pre[id$="_abstract_publication"] { font-family: var(--sans); font-size: 16px; }
   .hero-description { max-width: 420px; }
   .button { padding: 12px 15px; gap: 15px; }
   .hero-visual { width: min(80%, 300px); justify-self: center; }
+  .portrait-frame { border-radius: 36px 36px 8px 8px; }
+  .portrait { border-radius: 24px 24px 2px 2px; }
   .affiliation-strip { padding-bottom: 15px; }
   .affiliation-card { padding-inline: 12px; }
   h2 { font-size: 34px; }
