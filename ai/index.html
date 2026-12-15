@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- Keep this text view in sync with ../index.html. -->
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Text version of Emil Biju's portfolio, including publications, patents, education, experience, and contact links.">
+  <link rel="canonical" href="https://emilbiju.github.io/">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <title>Emil Biju &mdash; Machine mode</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 24px 64px; background: #f8f7f3; color: #202c29; font: 14px/1.8 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
+    header, main { max-width: 96ch; margin-inline: auto; }
+    header { display: flex; justify-content: flex-end; padding-bottom: 20px; border-bottom: 1px solid #dedfd6; }
+    .view-mode { display: inline-flex; align-items: center; gap: 24px; }
+    .view-mode a { position: relative; display: inline-flex; align-items: center; min-height: 36px; color: #59665f; font: 500 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; text-decoration: none; white-space: nowrap; }
+    .view-mode a + a::before { content: ""; position: absolute; left: -12px; top: 50%; width: 1px; height: 10px; background: #b5c3b9; transform: translateY(-50%); }
+    .view-mode a:hover { color: #16594d; text-decoration: underline; }
+    .view-mode a[aria-current="page"] { color: #16594d; font-weight: 650; text-decoration: underline; text-decoration-color: #9aaf96; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    a { color: #16594d; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid #16594d; outline-offset: 4px; }
+    h1, h2, h3 { line-height: 1.5; font-weight: 700; }
+    h1 { margin: 32px 0 16px; font-size: 24px; }
+    h2 { margin: 44px 0 16px; font-size: 20px; }
+    h3 { margin: 30px 0 14px; font-size: 16px; }
+    p { margin: 12px 0; }
+    ul { list-style-type: "- "; padding-left: 2ch; }
+    li { margin-block: 6px; }
+    @media (max-width: 580px) { body { padding: 24px 18px 48px; } h1 { font-size: 22px; } h2 { font-size: 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="view-mode" aria-label="Viewing mode">
+      <a href="../index.html">Human view</a>
+      <a href="index.html" aria-current="page">AI view</a>
+    </nav>
+  </header>
+  <main>
+    <section id="profile">
+      <h1># Emil Biju</h1>
+      <p>I am an Applied Scientist at Microsoft working on long-term memory and self-improvement capabilities for conversational agents. I graduated from Stanford and IIT Madras with research in AI/ML leading to publications at NeurIPS, ACL, COLING, etc. My research interests include AI agents, LLM post-training, and speech processing.</p>
+      <ul>
+        <li>Website: <a href="https://emilbiju.github.io/">https://emilbiju.github.io/</a></li>
+        <li>Email: <a href="mailto:emilbiju7@gmail.com">emilbiju7@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/emilbiju/">https://www.linkedin.com/in/emilbiju/</a></li>
+        <li>GitHub: <a href="https://github.com/emilbiju/">https://github.com/emilbiju/</a></li>
+        <li>Google Scholar: <a href="https://scholar.google.com/citations?user=vPI2AAUAAAAJ&amp;hl=en">https://scholar.google.com/citations?user=vPI2AAUAAAAJ&amp;hl=en</a></li>
+        <li>Resume: <a href="https://emilbiju.github.io/resources/resume.pdf">https://emilbiju.github.io/resources/resume.pdf</a></li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>## Publications</h2>
+
+      <article>
+        <h3>### SPRINT: Enabling Interleaved Planning and Parallelized Execution in Reasoning Models</h3>
+        <ul>
+          <li>Venue: NeurIPS 2025</li>
+          <li>Year: 2025</li>
+          <li>Authors: Emil Biju, Shayan Talaei, Zhemin Huang, Mohammadreza Pourreza, Azalia Mirhoseini, Amin Saberi</li>
+          <li>Summary: Post-training for parallel reasoning, reducing sequential token usage by 39% with no accuracy loss.</li>
+          <li>Paper: <a href="https://arxiv.org/pdf/2506.05745">https://arxiv.org/pdf/2506.05745</a></li>
+          <li>Poster: <a href="https://emilbiju.github.io/resources/SPRINT-Poster.png">https://emilbiju.github.io/resources/SPRINT-Poster.png</a></li>
+          <li>Slides: <a href="https://emilbiju.github.io/resources/SPRINT-Slides.pdf">https://emilbiju.github.io/resources/SPRINT-Slides.pdf</a></li>
+          <li>Code: <a href="https://github.com/ShayanTalaei/SPRINT/tree/main">https://github.com/ShayanTalaei/SPRINT/tree/main</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>### AdaPTwin: Low-Cost Adaptive Compression of Product Twins in Transformers</h3>
+        <ul>
+          <li>Venue: arXiv 2024</li>
+          <li>Year: 2024</li>
+          <li>Authors: Emil Biju, Anirudh Sriram, Mert Pilanci</li>
+          <li>Summary: Low-rank compression for speech transformers &mdash; 45% smaller Whisper models with less than 2% relative word error rate degradation.</li>
+          <li>Paper: <a href="https://arxiv.org/pdf/2406.08904">https://arxiv.org/pdf/2406.08904</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>### Input-specific Attention Subnetworks for Adversarial Detection</h3>
+        <ul>
+          <li>Venue: ACL 2022 Findings</li>
+          <li>Year: 2022</li>
+          <li>Authors: Emil Biju, Anirudh Sriram, Pratyush Kumar, Mitesh M. Khapra</li>
+          <li>Summary: Input-specific attention subnetworks for detecting adversarial inputs, improving BERT adversarial detection accuracy by over 7.5%.</li>
+          <li>Paper: <a href="https://aclanthology.org/2022.findings-acl.4.pdf">https://aclanthology.org/2022.findings-acl.4.pdf</a></li>
+          <li>Talk: <a href="https://drive.google.com/file/d/1j84OkyHcGYMjjqSv0R3w4VKp6ZEDgmnW/view?usp=sharing">https://drive.google.com/file/d/1j84OkyHcGYMjjqSv0R3w4VKp6ZEDgmnW/view?usp=sharing</a></li>
+          <li>Poster: <a href="https://emilbiju.github.io/resources/ACL-2022-Poster.pdf">https://emilbiju.github.io/resources/ACL-2022-Poster.pdf</a></li>
+          <li>Code: <a href="https://github.com/emilbiju/BERT-Paths/">https://github.com/emilbiju/BERT-Paths/</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>### Perturbation Analysis of Practical Algorithms for the Maximum Scatter TSP</h3>
+        <ul>
+          <li>Venue: ALENEX 2022</li>
+          <li>Year: 2022</li>
+          <li>Authors: Emil Biju, Sundar Raman P.</li>
+          <li>Summary: Perturbation-based evaluation of six maximum scatter TSP algorithms, characterizing trade-offs in runtime, solution quality, and stability.</li>
+          <li>Paper: <a href="https://epubs.siam.org/doi/epdf/10.1137/1.9781611977042.13">https://epubs.siam.org/doi/epdf/10.1137/1.9781611977042.13</a></li>
+          <li>Webpage: <a href="https://emilbiju.github.io/MaxScatterTSP/">https://emilbiju.github.io/MaxScatterTSP/</a></li>
+          <li>Code: <a href="https://github.com/emilbiju/MaxScatterTSP">https://github.com/emilbiju/MaxScatterTSP</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>### Vocabulary-constrained Question Generation with Rare Word Masking and Dual Attention</h3>
+        <ul>
+          <li>Venue: CODS-COMAD 2021</li>
+          <li>Year: 2021</li>
+          <li>Authors: Emil Biju</li>
+          <li>Summary: Vocabulary-constrained question generation using rare word masking and dual attention to incorporate passage-specific words.</li>
+          <li>Paper: <a href="https://dl.acm.org/doi/pdf/10.1145/3430984.3431074">https://dl.acm.org/doi/pdf/10.1145/3430984.3431074</a></li>
+          <li>Talk: <a href="https://www.youtube.com/watch?v=OSDP-MP_XuE">https://www.youtube.com/watch?v=OSDP-MP_XuE</a></li>
+          <li>Slides: <a href="https://emilbiju.github.io/resources/cods-comad-presentation.pdf">https://emilbiju.github.io/resources/cods-comad-presentation.pdf</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>### Sample-specific Attention Masks for Model Transparency and Adversarial Detection</h3>
+        <ul>
+          <li>Venue: IIT Madras Thesis</li>
+          <li>Year: 2021</li>
+          <li>Author: Emil Biju | Guide: Prof. Mitesh Khapra</li>
+          <li>Summary: Sample-specific attention masks for model transparency and adversarial detection, achieving 80&ndash;90% detection accuracy across eight language understanding datasets.</li>
+          <li>Paper: <a href="https://emilbiju.github.io/resources/BTP_Thesis.pdf">https://emilbiju.github.io/resources/BTP_Thesis.pdf</a></li>
+          <li>Slides: <a href="https://emilbiju.github.io/resources/BTP_Viva_Presentation.pdf">https://emilbiju.github.io/resources/BTP_Viva_Presentation.pdf</a></li>
+          <li>Code: <a href="https://github.com/emilbiju/BERT-Paths/">https://github.com/emilbiju/BERT-Paths/</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>### Joint Transformer/RNN Architecture for Gesture Typing in Indic Languages</h3>
+        <ul>
+          <li>Venue: COLING 2020</li>
+          <li>Year: 2020</li>
+          <li>Authors: Emil Biju, Anirudh Sriram, Mitesh M. Khapra, Pratyush Kumar</li>
+          <li>Summary: Joint gesture decoding and transliteration for seven Indic languages, achieving 70&ndash;95% accuracy.</li>
+          <li>Paper: <a href="https://aclanthology.org/2020.coling-main.87.pdf">https://aclanthology.org/2020.coling-main.87.pdf</a></li>
+          <li>Poster: <a href="https://emilbiju.github.io/resources/IndicSwipe-Poster.pdf">https://emilbiju.github.io/resources/IndicSwipe-Poster.pdf</a></li>
+          <li>Webpage: <a href="https://emilbiju.github.io/indic-swipe/">https://emilbiju.github.io/indic-swipe/</a></li>
+          <li>Code: <a href="https://github.com/emilbiju/indic-swipe/">https://github.com/emilbiju/indic-swipe/</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="patents">
+      <h2>## Patents</h2>
+      <article>
+        <h3>### Inferring User Satisfaction During a Session with a Generative Artificial Intelligence (AI) Model</h3>
+        <ul>
+          <li>Status: Patent filed</li>
+          <li>Inventors: Emil Biju and 12 co-inventors</li>
+          <li>Description: Privacy-preserving customer satisfaction measurement for GenAI agents.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>### Method and System for Detecting Malicious Applications</h3>
+        <ul>
+          <li>Status: Patent granted</li>
+          <li>Inventors: Emil Biju and 7 co-inventors</li>
+          <li>Description: Graph-based cloud application security.</li>
+          <li>Patent: <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=EP465992852">https://patentscope.wipo.int/search/en/detail.jsf?docId=EP465992852</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>## Education</h2>
+      <article>
+        <h3>### Stanford University</h3>
+        <ul>
+          <li>Dates: 2023 &mdash; 2025</li>
+          <li>Degree: M.S. in Electrical Engineering</li>
+          <li>GPA: 4.09/4</li>
+          <li>Research in AI agents, LLM post-training, and speech models.</li>
+          <li>JN Tata Scholar.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>### Indian Institute of Technology Madras</h3>
+        <ul>
+          <li>Dates: 2017 &mdash; 2021</li>
+          <li>Degree: B.Tech (Honors) in Electrical Engineering, Minor in Deep Learning</li>
+          <li>CGPA: 9.70/10</li>
+          <li>Graduated as the second topper of the Electrical Engineering department</li>
+          <li>Recipient of the Silver Medal (Dr. Dilip Veeraraghavan Memorial Award)</li>
+          <li>Received the top grade (S) in all Computer Science, Mathematics and Humanities courses</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="work-experience">
+      <h2>## Experience</h2>
+      <article>
+        <h3>### AI Applied Scientist II</h3>
+        <ul>
+          <li>Organization: Microsoft &middot; Dynamics 365 Contact Center Intelligence</li>
+          <li>Dates: JUN 2025 &mdash; PRESENT</li>
+          <li>Status: Current</li>
+          <li>Leading agentic AI feature development, including long-term memory and self-improvement for conversational agents.</li>
+          <li>Fine-tuned small language models with 1-bit quantization-aware training for CPU inference, achieving 30&times; lower cost and sub-300 ms latency.</li>
+          <li>Developed multilingual speech adaptation for voice agents serving millions of users, improving pronunciation, ASR accuracy, and noise suppression across 50+ languages.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>### AI Research Assistant</h3>
+        <ul>
+          <li>Organization: Stanford University &middot; Prof. Amin Saberi / Prof. Azalia Mirhoseini | LDR lab</li>
+          <li>Dates: 2024 &mdash; 2025</li>
+        </ul>
+        <p>Developed SPRINT, a post-training framework for parallel reasoning that reduced sequential token usage by 39% with no accuracy loss, published at NeurIPS 2025. Developed AdaPTwin for 45% compression of speech transformers with less than 2% relative WER degradation.</p>
+      </article>
+      <article>
+        <h3>### Data Scientist Intern</h3>
+        <ul>
+          <li>Organization: Microsoft R&amp;D &middot; M365 Copilot Quality</li>
+          <li>Dates: JUN &mdash; SEP 2024</li>
+        </ul>
+        <p>Developed a cost-efficient LLM pipeline to analyze Microsoft Copilot responses and identify common failure patterns.</p>
+      </article>
+      <article>
+        <h3>### Data and Applied Scientist</h3>
+        <ul>
+          <li>Organization: Microsoft R&amp;D &middot; Defender for Apps</li>
+          <li>Dates: 2021 &mdash; 2023</li>
+        </ul>
+        <p>Researched cloud app security using NLP, computer vision, graph learning, and anomaly detection. Built a patented graph model that uncovered 4 real-world cyberattacks involving 2,000+ malicious applications, subsequently disabled by Microsoft. Deployed PySpark pipelines processing terabytes of data and received two promotions.</p>
+      </article>
+      <article>
+        <h3>### Data and Applied Scientist Intern</h3>
+        <ul>
+          <li>Organization: Microsoft R&amp;D &middot; Azure Global Engineering</li>
+          <li>Dates: MAY &mdash; JUL 2020</li>
+        </ul>
+        <p>Interned in the Azure Global Engineering team analyzing multi-spectral satellite image data for applications in the agricultural and oil industries.</p>
+      </article>
+      <article>
+        <h3>### Data Science Intern</h3>
+        <ul>
+          <li>Organization: GE Healthcare</li>
+          <li>Dates: MAY &mdash; JUL 2019</li>
+        </ul>
+        <p>Used graph-based keyword clustering and topic ranking to analyze healthcare equipment service logs, identify quality improvement opportunities, and reduce document analysis time by 11&times;.</p>
+      </article>
+    </section>
+
+    <section id="writing">
+      <h2>## Writing</h2>
+      <p>Blog: <a href="https://passionjee.wordpress.com">https://passionjee.wordpress.com</a></p>
+    </section>
+  </main>
+</body>
+</html>

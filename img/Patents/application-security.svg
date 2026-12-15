@@ -1,0 +1,42 @@
+<svg id="application-security" class="thumbnail" xmlns="http://www.w3.org/2000/svg" width="360" height="224" viewBox="0 0 360 224" role="img" aria-labelledby="security-title security-desc">
+          <title id="security-title">Graph-based cloud application security</title>
+          <desc id="security-desc">An application graph is shown before and after cluster detection. In the second graph, three connected malicious applications are highlighted together inside a dashed boundary. Connections and cluster membership are illustrative, not patent data.</desc>
+          <defs>
+            <marker id="security-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 0 L6 3 L0 6" fill="none" stroke="#16594d" stroke-width="2"/>
+            </marker>
+            <g id="security-app" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="-9" y="-9" width="18" height="18" rx="3" fill="currentColor"/>
+              <path d="M-8 -3 H8 M-4 3 H4" fill="none"/>
+            </g>
+            <g id="security-graph">
+              <path d="M28 80 L79 104 L123 102 L130 61 L28 80 L31 151 L101 148 L123 102 M79 104 L101 148 M31 151 L79 104" fill="none" stroke="#658668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <g color="#fffefa" stroke="#658668">
+                <use href="#security-app" x="28" y="80"/>
+                <use href="#security-app" x="130" y="61"/>
+                <use href="#security-app" x="31" y="151"/>
+                <use href="#security-app" x="79" y="104"/>
+                <use href="#security-app" x="123" y="102"/>
+                <use href="#security-app" x="101" y="148"/>
+              </g>
+            </g>
+          </defs>
+          <rect width="360" height="224" fill="#edf2e8"/>
+          <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#16594d" font-weight="600">
+            <g font-size="14" letter-spacing="1">
+              <text x="84" y="33">APP GRAPH</text>
+              <text x="270" y="33" font-size="12" letter-spacing="0.7">MALICIOUS CLUSTER</text>
+            </g>
+            <use href="#security-graph"/>
+            <ellipse cx="291" cy="125" rx="46" ry="51" fill="#d0dfc8" stroke="#16594d" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <use href="#security-graph" transform="translate(190 0)"/>
+            <path d="M269 104 L313 102 L291 148 Z" fill="none" stroke="#16594d" stroke-width="2.5" stroke-linejoin="round"/>
+            <g color="#16594d" stroke="#fffefa">
+              <use href="#security-app" x="269" y="104"/>
+              <use href="#security-app" x="313" y="102"/>
+              <use href="#security-app" x="291" y="148"/>
+            </g>
+            <path d="M156 112 H194" fill="none" stroke="#16594d" stroke-width="2.5" stroke-linecap="round" marker-end="url(#security-arrow)"/>
+            <text x="180" y="204" font-size="14" letter-spacing="0.6">CLUSTER-LEVEL DETECTION</text>
+          </g>
+        </svg>
